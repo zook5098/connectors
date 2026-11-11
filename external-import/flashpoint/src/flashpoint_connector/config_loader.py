@@ -155,6 +155,25 @@ class FlashpointConfig(ConfigBaseModel):
         description="Whether to import indicators of compromise (IoCs) or not.",
         default=True,
     )
+    import_extracted_config_domains_urls: bool = Field(
+        description=(
+            "Whether to create Domain-Name and URL observables from the network "
+            "endpoints of extracted malware configurations. Disabled by default: "
+            "these lists can mix real C2 servers with legitimate domains "
+            "(false positives)."
+        ),
+        default=False,
+    )
+    import_indicator_attack_patterns: bool = Field(
+        description=(
+            "Whether to import the MITRE ATT&CK techniques Flashpoint attaches "
+            "to indicators. They are the technique profile of the malware family "
+            "(or actor) of the indicator, so they are imported as Malware / "
+            "Intrusion-Set uses Attack-Pattern, never linked to the indicator "
+            "itself."
+        ),
+        default=True,
+    )
     import_alerts: bool = Field(
         description="Whether to import alert data from Flashpoint or not.",
         default=True,
